@@ -2,12 +2,36 @@ const display = document.querySelector("#display");
 
 async function fetchData() {
   console.log("This is fetchData function");
-  return;
+
+  // Setter opp en variabel som henter data fra en URL
+  const data = await fetch("https://catfact.ninja/facts");
+  console.log(data);
+
+  // Setter opp en variabel som gjør dataen vi hentet lesbar
+  const dataParsed = data.json();
+  console.log(dataParsed);
+
+  // Siden vi bruker to funksjoner må vi retunere variabelen vi vil ta med videre
+  return dataParsed;
 }
 
 async function displayData() {
+  // Siden vi bruker to funksjoner må vi ta i mot den første funksjonen først
   const response = await fetchData();
   console.log(response);
+  console.log(response.data);
+  console.log(response.data[0]);
+  console.log(response.data[0].fact);
+
+  // Setter opp en variabel som forkorter koden vi må skrive
+  const catFact = response.data;
+
+  // Setter opp en forEach som 'looper' gjennom [index] og gjør koden i {curly-brackets} like mange ganger som der er object i array
+  catFact.forEach((item) => {
+    const displayItem = document.createElement("li");
+    displayItem.textContent = item.fact;
+    display.appendChild(displayItem);
+  })
 }
 
 displayData();
