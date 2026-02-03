@@ -1,3 +1,3 @@
 # fontenehusetG16_undervisning22
 
-[Edit in StackBlitz next generation editor ⚡️](https://stackblitz.com/~/github.com/julieisobelle/fontenehusetG16_undervisning22)
+I denne undervisningen gikk vi gjennom async/await og fetch()
